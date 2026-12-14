@@ -1,63 +1,60 @@
 # Lumiere Server
 
-El servidor de **Lumiere**, un visor de fotos y video para Mac. Se instala en el Mac que tiene tus
-fotos y deja que Lumiere las vea rápido, en casa o a distancia, sin subir nada a la nube: tus
-fotos van directo de tu servidor a tu Mac.
+*[Leer en español](README.es.md)*
 
-Aquí están solo los instaladores. **[Descarga la última versión](https://github.com/Carlink/lumiere-server/releases/latest)**.
+The server for **Lumiere**, a photo and video viewer for Mac, iPhone and iPad. Install it on the
+computer or NAS that holds your photos and Lumiere can browse them fast, at home or away, without
+uploading anything to a cloud: your photos go straight from your server to your devices.
 
-## Instalar
+This repository only holds the installers. **[Download the latest version](https://github.com/Carlink/lumiere-server/releases/latest)**.
 
-1. Descarga `Lumiere-Server-<versión>.pkg` en el Mac que tiene las fotos.
-2. Ábrelo con **clic derecho → Abrir** (todavía no está firmado por un desarrollador de Apple, y
-   macOS rechaza el doble clic la primera vez; en macOS 15 o posterior: Ajustes del Sistema →
-   Privacidad y seguridad → «Abrir de todos modos»).
-3. Continuar → Instalar. No pide contraseña: se instala solo para tu usuario.
-4. Se abre su página en tu navegador: le pones nombre, eliges qué carpetas compartir y conectas tu
-   Mac tecleando un **código de 6 dígitos** en Lumiere (Ajustes → Servidores → Agregar servidor).
+## Pick yours
 
-Queda funcionando en segundo plano, arranca solo al iniciar sesión y pone su icono en la barra de
-menús, desde donde se abre su página.
+| Where your photos live | Download |
+|---|---|
+| Mac (Apple silicon, macOS 14 or later) | `Lumiere-Server-<version>.pkg` |
+| Windows 10 or 11 (x64) | `Lumiere-Server-<version>-windows-x64-setup.exe` |
+| Linux (x86_64, aarch64) | `.deb`, `.rpm`, or the `.tar.gz` for any distribution |
+| Docker | `ghcr.io/carlink/lumiere-server` or `carliink/lumiere-server` on Docker Hub; `compose.yaml` in each release |
+| Synology (DSM 7.2 or later) | `Lumiere-Server-<version>-synology-x86_64.spk` / `-aarch64.spk` |
 
-## Actualizar
+None of them needs an administrator on a Mac or Windows: the server installs just for your user.
+When it is done its page opens in your browser: give it a name, choose the folders to share, and
+connect your devices by typing a **6-digit code** in Lumiere (Settings → Servers → Add Server).
 
-El servidor mira aquí si hay una versión nueva (al arrancar, al abrir su página y cuando se lo
-pides) y la instala con un clic desde su página o su icono de menú. También puedes abrir el
-instalador nuevo encima del anterior: conserva tus carpetas y los dispositivos conectados.
+**First launch.** The Mac and Windows installers aren't signed by a developer yet. On a Mac,
+right-click → Open (on macOS 15 or later: System Settings → Privacy & Security → “Open Anyway”).
+On Windows, “Windows protected your PC” → More info → Run anyway.
 
-Las versiones 0.3.0 y anteriores no encuentran las nuevas por sí mismas: instala una vez la
-última versión a mano.
+## Updating
 
-## Desinstalar
+The server checks here for a new version (when it starts, when you open its page, and when you
+ask) and installs it with one click from its page or its icon. Versions 0.3.0 and earlier don't
+find new ones by themselves: install the latest one by hand once.
 
-Icono de la barra de menús → «Desinstalar Lumiere Server…». Pregunta antes de quitar nada y puede
-conservar la configuración. Si la app del servidor ya no está, usa `Desinstalar-Lumiere-Server.zip`.
-Tus fotos y videos nunca se tocan.
+## Uninstalling
 
-## Permisos de macOS
+- **Mac:** menu-bar icon → “Uninstall Lumiere Server…”. If the server's app is gone, use
+  `Uninstall-Lumiere-Server.zip` (`Desinstalar-Lumiere-Server.zip` up to 0.5.0).
+- **Windows:** Settings → Apps → Lumiere Server, or “Uninstall Lumiere Server…” in its icon.
+- **Linux:** `sudo apt remove lumiere-server` (or `sudo dnf remove`); the `.tar.gz` one,
+  `lumiere-server uninstall`.
+- **Synology:** Package Center → Lumiere Server → Uninstall.
 
-- La primera vez que el servidor entra a Escritorio, Documentos, Descargas o a un disco externo,
-  macOS pregunta: **Permitir**.
-- Con discos externos conviene darle **Acceso total al disco**; su página dice si lo tiene y abre
-  ese panel de Ajustes.
-- Mientras no tenga firma de desarrollador, macOS trata cada versión como una app nueva: después
-  de actualizar puede volver a pedir esos permisos.
+It asks before removing anything and can keep your settings. Your photos and videos are never touched.
 
-## Requisitos
+## What it does and doesn't do
 
-Mac con Apple silicon y macOS 14 o posterior.
+- It only **reads** the folders you choose. It never changes or deletes your photos. Adding,
+  moving and renaming from Lumiere, and “Move to Trash”, exist only if you turn them on, and the
+  Trash is that computer's own.
+- Each device has its own key, which you can remove at any time, and Lumiere checks the server's
+  identity on every connection.
+- Your photos never pass through anyone else's servers.
 
-## Qué hace y qué no
+## Checking a download
 
-- Solo **lee** las carpetas que eliges. Nunca cambia ni borra tus fotos; «Mover a la papelera»
-  existe solo si tú lo enciendes, y manda a la Papelera de ese Mac.
-- Cada dispositivo tiene su propia llave, que puedes quitar cuando quieras, y Lumiere comprueba la
-  identidad del servidor en cada conexión.
-- No pasa tus fotos por servidores de terceros.
-
-## Comprobar una descarga
-
-Cada versión trae `SHA256SUMS.txt`:
+Every release has `SHA256SUMS.txt`:
 
 ```bash
 shasum -a 256 -c SHA256SUMS.txt
@@ -65,8 +62,7 @@ shasum -a 256 -c SHA256SUMS.txt
 
 ---
 
-Incluye FFmpeg (LGPL 2.1 o posterior) sin modificar, para las miniaturas de algunos formatos de
-video; su licencia y la versión exacta van dentro de la app (`Contents/Resources`), y su código
-está en <https://ffmpeg.org/releases/>.
+Includes FFmpeg (LGPL 2.1 or later), unmodified, for thumbnails of some video formats; its license
+and exact version are inside each package, and its source code is at <https://ffmpeg.org/releases/>.
 
 © 2026 Carlos Castro & Claude
